@@ -4,6 +4,9 @@
 !/.vscode/settings.json
 !/.vscode/extensions.json
 
+# local Python environment
+.venv/
+
 # kaggle tooling artifacts
 kaggle/output/
 scripts/__pycache__/
