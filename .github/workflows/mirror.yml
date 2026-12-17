@@ -13,12 +13,14 @@ jobs:
       contents: read
     steps:
       - name: Checkout Source Repo
+        if: github.repository == 'lilhast1/LosPollosWind'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Push to Target Repo
+        if: github.repository == 'lilhast1/LosPollosWind'
         env:
           TARGET_REPO: github.com/${{ vars.MIRROR_TARGET_REPO }}.git
           TOKEN: ${{ secrets.MIRROR_TOKEN }}
