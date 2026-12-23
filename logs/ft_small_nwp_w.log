@@ -1,0 +1,68 @@
+{"model": "autogluon/chronos-2-small", "L": 512, "covs": "cal+nwp+era5", "farms": "penmanshiel,kelmarsh", "steps": 8000, "groups": 4, "accum": 1, "lr": 5e-05, "wd": 0.01, "warmup": 200, "eval_every": 1000, "val_cut": 250, "train_end_year": 2020, "min_ctx_valid": 0.6, "min_fut_valid": 0.6, "tag": "small_nwp_w", "seed": 0, "max_hours": 100.0, "lossw": "var+pow+hor", "w_vars": "3,0.75,0.75,0.5,0.5", "init": null}
+[penmanshiel] train cutoffs: 205,488 | val rows: 3,193 (250 cutoffs)
+[kelmarsh] train cutoffs: 154,679 | val rows: 1,466 (250 cutoffs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]Loading weights: 100%|██████████| 92/92 [00:00<00:00, 1211.24it/s]
+step 0 | val Pow_UT 275.2 ws_RMSE 1.288
+/home/hasta/local/etf/LosPollosWind/lpw/finetune.py:131: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  run_loss += float(loss) * a.accum; n_loss += 1
+step 50 | loss 1.5958 | lr 1.27e-05 | 1.1 min
+step 100 | loss 1.6352 | lr 2.52e-05 | 1.8 min
+step 150 | loss 1.6307 | lr 3.77e-05 | 2.4 min
+step 200 | loss 1.6855 | lr 4.99e-05 | 3.0 min
+step 250 | loss 1.7412 | lr 4.99e-05 | 3.7 min
+step 300 | loss 1.7156 | lr 4.98e-05 | 4.3 min
+step 350 | loss 1.6888 | lr 4.98e-05 | 5.0 min
+step 400 | loss 1.7408 | lr 4.97e-05 | 5.6 min
+step 450 | loss 1.5606 | lr 4.96e-05 | 6.3 min
+step 500 | loss 1.6552 | lr 4.95e-05 | 6.9 min
+step 550 | loss 1.6146 | lr 4.94e-05 | 7.6 min
+step 600 | loss 1.7252 | lr 4.93e-05 | 8.3 min
+step 650 | loss 1.7334 | lr 4.92e-05 | 9.0 min
+step 700 | loss 1.6727 | lr 4.91e-05 | 9.7 min
+step 750 | loss 1.6510 | lr 4.89e-05 | 10.4 min
+step 800 | loss 1.6476 | lr 4.88e-05 | 11.0 min
+step 850 | loss 1.6742 | lr 4.86e-05 | 11.7 min
+step 900 | loss 1.6632 | lr 4.85e-05 | 12.4 min
+step 950 | loss 1.5873 | lr 4.83e-05 | 13.0 min
+step 1000 | loss 1.6987 | lr 4.81e-05 | 13.8 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.51it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.50it/s]
+step 1000 | val Pow_UT 264.0 ws_RMSE 1.229 *best*
+step 1050 | loss 1.6795 | lr 4.79e-05 | 14.9 min
+step 1100 | loss 1.6094 | lr 4.77e-05 | 15.6 min
+step 1150 | loss 1.5688 | lr 4.75e-05 | 16.2 min
+step 1200 | loss 1.6300 | lr 4.73e-05 | 16.9 min
+step 1250 | loss 1.5774 | lr 4.70e-05 | 17.5 min
+step 1300 | loss 1.6412 | lr 4.68e-05 | 18.1 min
+step 1350 | loss 1.6284 | lr 4.66e-05 | 18.8 min
+step 1400 | loss 1.5828 | lr 4.63e-05 | 19.4 min
+step 1450 | loss 1.5495 | lr 4.61e-05 | 20.1 min
+step 1500 | loss 1.5605 | lr 4.58e-05 | 20.7 min
+step 1550 | loss 1.5912 | lr 4.55e-05 | 21.4 min
+step 1600 | loss 1.5495 | lr 4.52e-05 | 22.0 min
+step 1650 | loss 1.5783 | lr 4.49e-05 | 22.7 min
+step 1700 | loss 1.5657 | lr 4.46e-05 | 23.3 min
+step 1750 | loss 1.7307 | lr 4.43e-05 | 24.0 min
+step 1800 | loss 1.5486 | lr 4.40e-05 | 24.6 min
+step 1850 | loss 1.5521 | lr 4.37e-05 | 25.3 min
+step 1900 | loss 1.6188 | lr 4.34e-05 | 25.9 min
+step 1950 | loss 1.5295 | lr 4.30e-05 | 26.6 min
+step 2000 | loss 1.5926 | lr 4.27e-05 | 27.3 min
+step 2000 | val Pow_UT 295.5 ws_RMSE 1.339
+step 2050 | loss 1.5989 | lr 4.23e-05 | 28.4 min
+step 2100 | loss 1.5950 | lr 4.20e-05 | 29.1 min
+step 2150 | loss 1.5567 | lr 4.16e-05 | 29.7 min
+step 2200 | loss 1.6610 | lr 4.12e-05 | 30.4 min
+step 2250 | loss 1.5425 | lr 4.09e-05 | 31.1 min
+step 2300 | loss 1.5261 | lr 4.05e-05 | 31.8 min
+step 2350 | loss 1.5264 | lr 4.01e-05 | 32.4 min
+step 2400 | loss 1.5505 | lr 3.97e-05 | 33.1 min
+step 2450 | loss 1.5930 | lr 3.93e-05 | 33.9 min
+step 2500 | loss 1.5323 | lr 3.89e-05 | 34.5 min
+step 2550 | loss 1.6174 | lr 3.85e-05 | 35.2 min
+step 2600 | loss 1.5494 | lr 3.81e-05 | 35.9 min
+step 2650 | loss 1.4971 | lr 3.76e-05 | 36.5 min
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-6vcfk6e1'}
+  warnings.warn(

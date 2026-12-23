@@ -1,0 +1,48 @@
+[penmanshiel] wake engine: ka=0.105 kb=0.0224 eps0=0.293 amp=0.89 wd_bias=6.5
+blend weights (Chronos share) per step: {'ws': [0.7, 0.75, 0.75, 0.75, 0.75, 0.75], 'sin': [0.65, 0.7, 0.75, 0.75, 0.75, 0.75], 'cos': [0.6, 0.75, 0.8, 0.75, 0.75, 0.7], 'ti': [0.8, 0.9, 0.85, 0.85, 0.85, 0.85], 'tp': [0.4, 0.65, 0.75, 0.8, 0.85, 0.85]}
+/home/hasta/local/etf/LosPollosWind/lpw/m3.py:103: RuntimeWarning: All-NaN slice encountered
+  ti_a = np.clip(np.nan_to_num(np.nanmedian(ti, 1), nan=0.08), 0.03, 0.35).astype(np.float32)
+/home/hasta/local/etf/LosPollosWind/lpw/m3.py:104: RuntimeWarning: Mean of empty slice
+  tp_a = np.nan_to_num(np.nanmean(tp, 1), nan=10.0).astype(np.float32)
+/home/hasta/local/etf/LosPollosWind/lpw/m3.py:102: RuntimeWarning: Mean of empty slice
+  wd = (np.degrees(np.arctan2(np.nanmean(sn, 1), np.nanmean(cs, 1))) % 360).astype(np.float32)
+  oracle       val sigma_u [0. 0. 0. 0. 0. 0.] sigma_wd [0. 0. 0. 0. 0. 0.] | test inflow MAE u 0.000 m/s, wd 0.00 deg
+  persistence  val sigma_u [0.62 0.92 1.11 1.25 1.37 1.47] sigma_wd [ 6.1  9.  10.9 12.3 13.6 14.7] | test inflow MAE u 0.822 m/s, wd 7.35 deg
+  m2           val sigma_u [0.61 0.9  1.07 1.19 1.28 1.37] sigma_wd [ 6.1  8.9 10.7 11.9 13.  13.7] | test inflow MAE u 0.785 m/s, wd 7.03 deg
+  c2           val sigma_u [0.7  0.94 1.07 1.17 1.24 1.3 ] sigma_wd [ 6.9  9.3 10.8 11.7 12.6 13.1] | test inflow MAE u 0.785 m/s, wd 7.20 deg
+  blend        val sigma_u [0.6  0.86 1.01 1.11 1.19 1.25] sigma_wd [ 6.   8.6 10.1 11.2 12.  12.5] | test inflow MAE u 0.740 m/s, wd 6.71 deg
+  oracle: 494s  nominal +1.84% | smarteole_params +0.87% | deflection_x0.5 +1.23% | wake_depth_x0.7 +1.45% | no_wakes +0.49%
+  persistence: 493s  nominal +1.32% | smarteole_params +1.30% | deflection_x0.5 +1.02% | wake_depth_x0.7 +1.12% | no_wakes +0.62%
+  m2: 493s  nominal +1.32% | smarteole_params +1.30% | deflection_x0.5 +1.02% | wake_depth_x0.7 +1.12% | no_wakes +0.62%
+  c2: 490s  nominal +1.25% | smarteole_params +1.32% | deflection_x0.5 +0.99% | wake_depth_x0.7 +1.07% | no_wakes +0.63%
+  blend: 493s  nominal +1.34% | smarteole_params +1.30% | deflection_x0.5 +1.03% | wake_depth_x0.7 +1.13% | no_wakes +0.62%
+
+=== penmanshiel Model 3 test (2022+, 200 random 24 h windows), decision every 10 min ===
+engine       deflection_x0.5  no_wakes  nominal  smarteole_params  wake_depth_x0.7
+source                                                                            
+blend                  1.031     0.618    1.335             1.295            1.129
+c2                     0.994     0.627    1.247             1.320            1.069
+m2                     1.024     0.622    1.320             1.297            1.120
+oracle                 1.231     0.493    1.838             0.874            1.446
+persistence            1.023     0.622    1.317             1.301            1.118
+     source     n  gain_pct  gain_kW  share_steps_losing  mean_abs_yaw  travel_deg_per_h_farm
+     oracle 25966     1.838  182.875               0.001         6.552                169.602
+persistence 25966     1.317  131.013               0.047         6.052                110.288
+         m2 25966     1.320  131.331               0.046         6.072                108.307
+         c2 25966     1.247  124.047               0.059         6.277                 97.927
+      blend 25966     1.335  132.850               0.047         6.214                103.827
+
+mean gain kW by realised wd sector (nominal):
+         oracle  persistence          m2          c2       blend
+0    190.199997   130.399994  130.600006  124.000000  132.500000
+30   108.199997    69.000000   69.500000   66.500000   69.000000
+60   136.399994   107.800003  107.800003  106.300003  108.099998
+90   124.099998    84.599998   83.500000   74.800003   83.500000
+120  251.300003   208.800003  209.600006  189.899994  210.399994
+150  140.500000   100.699997  100.599998   98.500000  101.800003
+180  232.300003   173.800003  174.199997  165.699997  176.600006
+210  158.600006   101.099998  100.900002   98.300003  102.699997
+240  177.699997   118.699997  120.199997  116.099998  121.800003
+270  174.600006   128.399994  128.300003  119.199997  130.300003
+300  255.699997   183.100006  182.899994  180.399994  188.399994
+330   98.699997    46.799999   47.900002   29.400000   45.200001

@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1531" viewBox="0 0 2600 1531" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ah_475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ah_0f766e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+<marker id="ah_1d4ed8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="ah_7c3aed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+<marker id="ah_c2410c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+</defs>
+<rect width="2600" height="1531" fill="#ffffff"/>
+<text x="40" y="78" font-size="46" font-weight="700" fill="#0f172a" text-anchor="start">LosPollosWind — from raw SCADA to forecast-driven wake steering</text>
+<text x="40" y="120" font-size="21" font-weight="400" fill="#475569" text-anchor="start">Penmanshiel (14 × Senvion MM82) and Kelmarsh (6 × Senvion MM92), 2.05 MW turbines · 10-minute data 2016–2024 · train ≤ 2020 · validation 2021 · test 2022–2024</text>
+<rect x="40" y="300" width="380" height="726.9000000000001" rx="18" fill="#f1f5f9"/>
+<rect x="500" y="300" width="430" height="726.9000000000001" rx="18" fill="#ecfdf5"/>
+<rect x="1010" y="300" width="440" height="726.9000000000001" rx="18" fill="#eff6ff"/>
+<rect x="1530" y="300" width="500" height="726.9000000000001" rx="18" fill="#f5f3ff"/>
+<rect x="2110" y="300" width="450" height="726.9000000000001" rx="18" fill="#fff7ed"/>
+<circle cx="64" cy="182" r="20" fill="#475569"/>
+<text x="64" y="190" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="94" y="191" font-size="26" font-weight="700" fill="#475569" text-anchor="start">Data sources</text>
+<text x="94" y="218" font-size="16.5" font-weight="400" fill="#475569" text-anchor="start" font-style="italic">what we start from</text>
+<circle cx="524" cy="182" r="20" fill="#0f766e"/>
+<text x="524" y="190" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="554" y="191" font-size="26" font-weight="700" fill="#0f766e" text-anchor="start">Cleaning &amp; alignment</text>
+<text x="554" y="218" font-size="16.5" font-weight="400" fill="#475569" text-anchor="start" font-style="italic">what the models may learn from</text>
+<circle cx="1034" cy="182" r="20" fill="#1d4ed8"/>
+<text x="1034" y="190" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1064" y="191" font-size="26" font-weight="700" fill="#1d4ed8" text-anchor="start">Model 1 · Power</text>
+<text x="1064" y="218" font-size="16.5" font-weight="400" fill="#475569" text-anchor="start" font-style="italic">inputs → turbine power</text>
+<circle cx="1554" cy="182" r="20" fill="#7c3aed"/>
+<text x="1554" y="190" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1584" y="191" font-size="26" font-weight="700" fill="#7c3aed" text-anchor="start">Model 2 · Input forecast</text>
+<text x="1584" y="218" font-size="16.5" font-weight="400" fill="#475569" text-anchor="start" font-style="italic">inputs now → inputs in 10 min … 6 h</text>
+<circle cx="2134" cy="182" r="20" fill="#c2410c"/>
+<text x="2134" y="190" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="2164" y="191" font-size="26" font-weight="700" fill="#c2410c" text-anchor="start">Model 3 · Control</text>
+<text x="2164" y="218" font-size="16.5" font-weight="400" fill="#475569" text-anchor="start" font-style="italic">forecasts → yaw set-points</text>
+<rect x="54" y="316" width="352" height="145.09999999999997" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="54" y="326" width="5" height="125.09999999999997" rx="2.5" fill="#475569"/>
+<text x="76" y="350.5" font-size="18.5" font-weight="700" fill="#475569" text-anchor="start">Wind-farm SCADA</text>
+<text x="76" y="376.0" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Per turbine, every 10 min: wind speed &amp;</text>
+<text x="76" y="396.15" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">its std-dev, direction, nacelle vane,</text>
+<text x="76" y="416.29999999999995" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">power, temperature, set-points.</text>
+<text x="76" y="440.44999999999993" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+<text x="90.725" y="440.44999999999993" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Status / curtailment event logs</text>
+<rect x="54" y="475.09999999999997" width="352" height="122.94999999999999" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="54" y="485.09999999999997" width="5" height="102.94999999999999" rx="2.5" fill="#475569"/>
+<text x="76" y="509.59999999999997" font-size="18.5" font-weight="700" fill="#475569" text-anchor="start">ERA5 reanalysis</text>
+<text x="76" y="535.0999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Hourly pressure, humidity, gusts, wind</text>
+<text x="76" y="555.2499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">shear &amp; veer, air density → resampled to</text>
+<text x="76" y="575.3999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">10 min.</text>
+<rect x="54" y="612.05" width="352" height="143.10000000000002" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="54" y="622.05" width="5" height="123.10000000000002" rx="2.5" fill="#475569"/>
+<text x="76" y="646.55" font-size="18.5" font-weight="700" fill="#475569" text-anchor="start">Archived NWP forecasts</text>
+<text x="76" y="672.05" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Open-Meteo historical-forecast archive:</text>
+<text x="76" y="692.1999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">100 m wind, temperature, pressure, gusts —</text>
+<text x="76" y="712.3499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">what was known about the future at</text>
+<text x="76" y="732.4999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">forecast time.</text>
+<rect x="54" y="769.15" width="352" height="102.79999999999995" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="54" y="779.15" width="5" height="82.79999999999995" rx="2.5" fill="#475569"/>
+<text x="76" y="803.65" font-size="18.5" font-weight="700" fill="#475569" text-anchor="start">Farm layout</text>
+<text x="76" y="829.15" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Turbine coordinates, ground elevation,</text>
+<text x="76" y="849.3" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">rotor diameter.</text>
+<rect x="54" y="885.9499999999999" width="352" height="122.95000000000005" rx="12" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="54" y="895.9499999999999" width="5" height="102.95000000000005" rx="2.5" fill="#475569"/>
+<text x="76" y="920.4499999999999" font-size="18.5" font-weight="700" fill="#475569" text-anchor="start">SMARTEOLE field test</text>
+<text x="76" y="945.9499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Public wake-steering campaign: an upstream</text>
+<text x="76" y="966.0999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">turbine yawed on purpose, logged offsets,</text>
+<text x="76" y="986.2499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">downstream power measured.</text>
+<rect x="514" y="316" width="402" height="255.8499999999999" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="514" y="326" width="5" height="235.8499999999999" rx="2.5" fill="#0f766e"/>
+<text x="536" y="350.5" font-size="18.5" font-weight="700" fill="#0f766e" text-anchor="start">Normal-operation mask</text>
+<text x="536" y="376.0" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">A 10-min row is excluded from power-model</text>
+<text x="536" y="396.15" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">training if:</text>
+<text x="536" y="420.29999999999995" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+<text x="550.725" y="420.29999999999995" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">turbine stopped or curtailed (status log)</text>
+<text x="536" y="442.44999999999993" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+<text x="550.725" y="442.44999999999993" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">power set-point idle or limiting, or lost</text>
+<text x="550.725" y="462.5999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">production to curtailment</text>
+<text x="536" y="484.7499999999999" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+<text x="550.725" y="484.7499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">farm-wide power cap (flat power at ≥ 13 m/s)</text>
+<text x="536" y="506.89999999999986" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+<text x="550.725" y="506.89999999999986" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">commissioning period / unlogged 2016 cap</text>
+<text x="536" y="529.0499999999998" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+<text x="550.725" y="529.0499999999998" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">anemometer-drift episodes (3 turbines)</text>
+<text x="536" y="551.1999999999998" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+<text x="550.725" y="551.1999999999998" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">wind speed or power missing</text>
+<rect x="514" y="585.8499999999999" width="402" height="143.10000000000002" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="514" y="595.8499999999999" width="5" height="123.10000000000002" rx="2.5" fill="#0f766e"/>
+<text x="536" y="620.3499999999999" font-size="18.5" font-weight="700" fill="#0f766e" text-anchor="start">Feature build</text>
+<text x="536" y="645.8499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Direction → sin/cos · turbulence TI = σ/ū ·</text>
+<text x="536" y="665.9999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">|vane| · position &amp; elevation · hour/season</text>
+<text x="536" y="686.1499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">encoding · air-density factor · ERA5 &amp; NWP joined</text>
+<text x="536" y="706.2999999999998" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">on the 10-min clock.</text>
+<rect x="514" y="750.9499999999999" width="402" height="40" rx="20.0" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="715.0" y="777.0699999999999" font-size="17" font-weight="700" fill="#0f766e" text-anchor="middle">Full 10-min farm grid</text>
+<text x="522" y="812.9499999999999" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">every timestamp, all turbines, gaps kept as missing —</text>
+<text x="522" y="831.8" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">forecasting and control need unbroken history</text>
+<rect x="514" y="860.65" width="402" height="40" rx="20.0" fill="#0f766e" stroke="#0f766e" stroke-width="1.5"/>
+<text x="715.0" y="886.77" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">M1-clean table</text>
+<text x="522" y="922.65" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">5.1 M (Penmanshiel) + 2.1 M (Kelmarsh) rows of normal</text>
+<text x="522" y="941.5" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">operation</text>
+<path d="M 424,388.54999999999995 L 494,388.54999999999995" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_475569)"/>
+<path d="M 424,536.5749999999999 L 494,536.5749999999999" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_475569)"/>
+<path d="M 424,683.5999999999999 L 494,683.5999999999999" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_475569)"/>
+<path d="M 424,820.55 L 494,820.55" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_475569)"/>
+<rect x="1024" y="316" width="412" height="102.80000000000001" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1024" y="326" width="5" height="82.80000000000001" rx="2.5" fill="#1d4ed8"/>
+<text x="1046" y="350.5" font-size="18.5" font-weight="700" fill="#1d4ed8" text-anchor="start">Physics-informed power network (PINN)</text>
+<text x="1046" y="376.0" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Predicts each turbine's power and its uncertainty</text>
+<text x="1046" y="396.15" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">from its current inputs.</text>
+<rect x="1024" y="432.8" width="412" height="330" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1230.0" y="458.8" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">19 inputs + learned turbine ID</text>
+<text x="1230.0" y="478.8" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">wind speed, direction, TI, temperature, pressure,</text>
+<text x="1230.0" y="496.8" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">humidity, gust, shear, veer, position, time</text>
+<path d="M 1230.0,504.8 L 1230.0,530.8" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_1d4ed8)"/>
+<rect x="1042" y="536.8" width="180.0" height="92" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="1132.0" y="562.8" font-size="15.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Physics prior</text>
+<text x="1132.0" y="584.8" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle">power curve of</text>
+<text x="1132.0" y="602.8" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle">density-corrected wind</text>
+<text x="1132.0" y="620.8" font-size="14" fill="#0f172a" text-anchor="middle">× cos(yaw)<tspan baseline-shift="super" font-size="10">p</tspan></text>
+<rect x="1238.0" y="536.8" width="180.0" height="92" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="1328.0" y="562.8" font-size="15.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Residual net</text>
+<text x="1328.0" y="584.8" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle">4 residual blocks,</text>
+<text x="1328.0" y="602.8" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle">width 128</text>
+<text x="1328.0" y="620.8" font-size="14" font-weight="400" fill="#0f172a" text-anchor="middle">learns the correction</text>
+<path d="M 1132.0,628.8 L 1132.0,652.8 L 1214.0,652.8" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 1328.0,628.8 L 1328.0,652.8 L 1246.0,652.8" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="1230.0" cy="652.8" r="15" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="1230.0" y="659.8" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">+</text>
+<path d="M 1230.0,667.8 L 1230.0,694.8" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_1d4ed8)"/>
+<rect x="1064" y="698.8" width="332" height="40" rx="20.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="1230.0" y="724.92" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Power P̂ (kW)  ±  σ</text>
+<rect x="1024" y="776.8" width="412" height="143.10000000000002" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1024" y="786.8" width="5" height="123.10000000000002" rx="2.5" fill="#1d4ed8"/>
+<text x="1046" y="811.3" font-size="18.5" font-weight="700" fill="#1d4ed8" text-anchor="start">Role in the project</text>
+<text x="1046" y="836.8" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Trained once on the M1-clean table, then frozen.</text>
+<text x="1046" y="856.9499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">It becomes the power simulator: it scores Model</text>
+<text x="1046" y="877.0999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">2's forecasts and evaluates every yaw decision of</text>
+<text x="1046" y="897.2499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Model 3.</text>
+<rect x="1544" y="316" width="472" height="122.94999999999999" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1544" y="326" width="5" height="102.94999999999999" rx="2.5" fill="#7c3aed"/>
+<text x="1566" y="350.5" font-size="18.5" font-weight="700" fill="#7c3aed" text-anchor="start">Forecast every turbine's inputs</text>
+<text x="1566" y="376.0" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Wind speed (mean ± σ), direction, turbulence and</text>
+<text x="1566" y="396.15" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">temperature at 10 min, 30 min, 1 h, 2 h, 3 h and 6 h</text>
+<text x="1566" y="416.29999999999995" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">ahead, from the recent history plus the weather forecast.</text>
+<rect x="1544" y="452.95" width="229.0" height="136.40000000000003" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1544" y="462.95" width="5" height="116.40000000000003" rx="2.5" fill="#7c3aed"/>
+<text x="1566" y="485.95" font-size="17" font-weight="700" fill="#7c3aed" text-anchor="start">TCN forecaster</text>
+<text x="1566" y="510.45" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">Causal dilated convolutions</text>
+<text x="1566" y="529.3" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">over recent history + ERA5;</text>
+<text x="1566" y="548.15" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">decoder fed by the NWP</text>
+<text x="1566" y="567.0" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">forecast; Gaussian heads.</text>
+<rect x="1787.0" y="452.95" width="229.0" height="174.09999999999997" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1787.0" y="462.95" width="5" height="154.09999999999997" rx="2.5" fill="#7c3aed"/>
+<text x="1809.0" y="485.95" font-size="17" font-weight="700" fill="#7c3aed" text-anchor="start">Chronos-2, fine-tuned</text>
+<text x="1809.0" y="510.45" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">28 M-parameter time-series</text>
+<text x="1809.0" y="529.3" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">foundation model; one farm</text>
+<text x="1809.0" y="548.15" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">= one group; NWP as</text>
+<text x="1809.0" y="567.0" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">known-future input; loss</text>
+<text x="1809.0" y="585.85" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">weighted by power</text>
+<text x="1809.0" y="604.7" font-size="14.5" font-weight="400" fill="#0f172a" text-anchor="start">sensitivity.</text>
+<path d="M 1658.5,627.05 L 1658.5,649.05 L 1770.0,649.05 L 1770.0,667.05" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_7c3aed)"/>
+<path d="M 1901.5,627.05 L 1901.5,649.05 L 1790.0,649.05 L 1790.0,667.05" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_7c3aed)"/>
+<rect x="1574" y="671.05" width="412" height="42" rx="21.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1780.0" y="697.99" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Blend · per-horizon weights fitted on 2021</text>
+<rect x="1544" y="727.05" width="472" height="122.95000000000005" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1544" y="737.05" width="5" height="102.95000000000005" rx="2.5" fill="#7c3aed"/>
+<text x="1566" y="761.55" font-size="18.5" font-weight="700" fill="#7c3aed" text-anchor="start">Scored on the end task</text>
+<text x="1566" y="787.05" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Forecast inputs → frozen Model 1 → power error vs measured</text>
+<text x="1566" y="807.1999999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">power ("power-through-M1" RMSE), not just wind-speed</text>
+<text x="1566" y="827.3499999999999" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">error.</text>
+<rect x="2124" y="316" width="422" height="102.80000000000001" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2124" y="326" width="5" height="82.80000000000001" rx="2.5" fill="#c2410c"/>
+<text x="2146" y="350.5" font-size="18.5" font-weight="700" fill="#c2410c" text-anchor="start">1. Free-stream inflow</text>
+<text x="2146" y="376.0" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Undo the wakes: invert the forecast turbine winds to</text>
+<text x="2146" y="396.15" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">the wind entering the farm.</text>
+<path d="M 2335.0,420.8 L 2335.0,434.8" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_c2410c)"/>
+<rect x="2124" y="436.8" width="422" height="102.80000000000001" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2124" y="446.8" width="5" height="82.80000000000001" rx="2.5" fill="#c2410c"/>
+<text x="2146" y="471.3" font-size="18.5" font-weight="700" fill="#c2410c" text-anchor="start">2. Wake engine</text>
+<text x="2146" y="496.8" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Super-Gaussian wakes with yaw deflection,</text>
+<text x="2146" y="516.95" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">re-calibrated on each farm's own unsteered SCADA.</text>
+<path d="M 2335.0,541.6 L 2335.0,555.6" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_c2410c)"/>
+<rect x="2124" y="557.6" width="422" height="143.10000000000002" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2124" y="567.6" width="5" height="123.10000000000002" rx="2.5" fill="#c2410c"/>
+<text x="2146" y="592.1" font-size="18.5" font-weight="700" fill="#c2410c" text-anchor="start">3. Optimise yaw</text>
+<text x="2146" y="617.6" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Every 10 min pick offsets (±20°) for all turbines</text>
+<text x="2146" y="637.75" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">that maximise expected farm power, averaged over the</text>
+<text x="2146" y="657.9" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">forecast's error spread; small penalties on large</text>
+<text x="2146" y="678.05" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">offsets and movement.</text>
+<path d="M 2335.0,702.7 L 2335.0,716.7" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_c2410c)"/>
+<rect x="2124" y="718.7" width="422" height="82.64999999999998" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2124" y="728.7" width="5" height="62.64999999999998" rx="2.5" fill="#c2410c"/>
+<text x="2146" y="753.2" font-size="18.5" font-weight="700" fill="#c2410c" text-anchor="start">4. Evaluate</text>
+<text x="2146" y="778.7" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">Each turbine's power through frozen Model 1.</text>
+<rect x="2124" y="815.35" width="422" height="102.79999999999995" rx="12" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2124" y="825.35" width="5" height="82.79999999999995" rx="2.5" fill="#c2410c"/>
+<text x="2146" y="849.85" font-size="18.5" font-weight="700" fill="#c2410c" text-anchor="start">Checked against the field test</text>
+<text x="2146" y="875.35" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">SMARTEOLE steered pair: measured gain +1.3 %, our</text>
+<text x="2146" y="895.5" font-size="15.5" font-weight="400" fill="#0f172a" text-anchor="start">engine +1.4 % (original team engine +4.6 %).</text>
+<rect x="2154" y="932.15" width="362" height="42" rx="21.0" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<text x="2335.0" y="959.27" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Yaw offset set-points</text>
+<path d="M 2124,629.1500000000001 L 2110,629.1500000000001 L 2110,488.20000000000005 L 2122,488.20000000000005" fill="none" stroke="#c2410c" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah_c2410c)"/>
+<path d="M 916,880.65 L 1004,880.65" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah_0f766e)"/>
+<rect x="956.125" y="852.65" width="51.75" height="23" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<text x="982.0" y="869.65" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">train</text>
+<path d="M 916,770.9499999999999 L 960,770.9499999999999 L 960,262 L 1590,262 L 1590,310" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah_0f766e)"/>
+<path d="M 1590,262 L 2170,262 L 2170,310" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah_0f766e)"/>
+<rect x="1110.35" y="251" width="239.3" height="24" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<text x="1230.0" y="269" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">full 10-min grid + ERA5 + NWP</text>
+<path d="M 2016,367.4 L 2118,367.4" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah_7c3aed)"/>
+<rect x="2029.825" y="335.4" width="80.35000000000001" height="23" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="2070.0" y="352.4" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="middle">forecasts</text>
+<path d="M 1436,810.0 L 1538,810.0" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="9 6" marker-end="url(#ah_1d4ed8)"/>
+<rect x="1460.55" y="780.0" width="58.900000000000006" height="23" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1490.0" y="797.0" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">scores</text>
+<path d="M 1390,919.9 L 1390,1058.9 L 2084,1058.9 L 2084,760.0250000000001 L 2118,760.0250000000001" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="9 6" marker-end="url(#ah_1d4ed8)"/>
+<rect x="1648.8" y="1047.9" width="262.40000000000003" height="24" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1780.0" y="1065.9" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">frozen Model 1 = power simulator</text>
+<path d="M 230.0,1008.9 L 230.0,1096.9 L 2062,1096.9 L 2062,866.75 L 2118,866.75" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 6" marker-end="url(#ah_b45309)"/>
+<rect x="606.9" y="1085.9" width="216.20000000000002" height="24" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<text x="715.0" y="1103.9" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">SMARTEOLE: validation only</text>
+<text x="40" y="1162.9" font-size="19" font-weight="700" fill="#475569" text-anchor="start">RESULTS · test years 2022–2024, never used for training or tuning</text>
+<rect x="40" y="1176.9" width="380" height="265" rx="16" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="60" y="1210.9" font-size="19" font-weight="700" fill="#475569" text-anchor="start">Scale</text>
+<text x="60" y="1246.9" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">20 turbines</text>
+<text x="235" y="1246.9" font-size="15.5" font-weight="400" fill="#475569" text-anchor="start">2 farms, 2.05 MW each</text>
+<text x="60" y="1298.9" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">9 years</text>
+<text x="235" y="1298.9" font-size="15.5" font-weight="400" fill="#475569" text-anchor="start">of 10-min SCADA</text>
+<text x="60" y="1350.9" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">9.5 M</text>
+<text x="235" y="1350.9" font-size="15.5" font-weight="400" fill="#475569" text-anchor="start">turbine × 10-min records</text>
+<rect x="500" y="1176.9" width="430" height="265" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="520" y="1210.9" font-size="19" font-weight="700" fill="#0f766e" text-anchor="start">What survives cleaning</text>
+<text x="520" y="1246.9" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">7.2 M rows</text>
+<text x="695" y="1246.9" font-size="15.5" font-weight="400" fill="#475569" text-anchor="start">normal operation for Model 1</text>
+<text x="520" y="1298.9" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">100 %</text>
+<text x="695" y="1298.9" font-size="15.5" font-weight="400" fill="#475569" text-anchor="start">of timestamps kept for M2/M3</text>
+<text x="520" y="1350.9" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">76 %</text>
+<text x="695" y="1350.9" font-size="15.5" font-weight="400" fill="#475569" text-anchor="start">of records are normal operation</text>
+<rect x="1010" y="1176.9" width="440" height="265" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1030" y="1210.9" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="start">Power error with true inputs</text>
+<text x="1030" y="1252.9" font-size="44" font-weight="700" fill="#1d4ed8" text-anchor="start">50–67 kW</text>
+<text x="1030" y="1290.9" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start">RMSE per turbine ≈ 2.5–3 % of rated power. This is</text>
+<text x="1030" y="1311.7" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start">the floor for any input forecast driven through</text>
+<text x="1030" y="1332.5" font-size="16" font-weight="400" fill="#0f172a" text-anchor="start">Model 1.</text>
+<rect x="1530" y="1176.9" width="500" height="265" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1550" y="1210.9" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start">Power error from forecast inputs</text>
+<text x="1868" y="1210.9" font-size="15" font-weight="400" fill="#475569" text-anchor="start">avg 10 min – 6 h</text>
+<text x="1730" y="1249.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="end">persistence</text>
+<rect x="1740" y="1234.9" width="199.0" height="20" rx="4" fill="#cbd5e1"/>
+<text x="1946.9565217391305" y="1249.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">343 kW</text>
+<text x="1730" y="1278.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="end">Chronos-2 zero-shot</text>
+<rect x="1740" y="1263.9" width="167.7" height="20" rx="4" fill="#cbd5e1"/>
+<text x="1915.6521739130435" y="1278.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">289 kW</text>
+<text x="1730" y="1307.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="end">Chronos-2 fine-tuned</text>
+<rect x="1740" y="1292.9" width="151.2" height="20" rx="4" fill="#cbd5e1"/>
+<text x="1899.1884057971015" y="1307.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">261 kW</text>
+<text x="1730" y="1336.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="end">TCN + NWP</text>
+<rect x="1740" y="1321.9" width="145.2" height="20" rx="4" fill="#cbd5e1"/>
+<text x="1893.159420289855" y="1336.3000000000002" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">250 kW</text>
+<text x="1730" y="1365.3000000000002" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="end">Blend</text>
+<rect x="1740" y="1350.9" width="143.6" height="20" rx="4" fill="#7c3aed"/>
+<text x="1891.5942028985507" y="1365.3000000000002" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">248 kW</text>
+<text x="1550" y="1417.9" font-size="15.5" font-weight="400" fill="#475569" text-anchor="start">At 6 h: wind speed RMSE 1.1–1.6 m/s, direction error 12–14°.</text>
+<rect x="2110" y="1176.9" width="450" height="265" rx="16" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="2130" y="1210.9" font-size="19" font-weight="700" fill="#c2410c" text-anchor="start">Simulated farm energy gain</text>
+<text x="2280" y="1249.9" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="end">Kelmarsh</text>
+<rect x="2290" y="1234.9" width="131.1" height="20" rx="4" fill="#c2410c"/>
+<text x="2429.1" y="1249.9" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">+2.07 %</text>
+<text x="2280" y="1279.9" font-size="14.5" font-weight="400" fill="#475569" text-anchor="end">perfect foresight</text>
+<rect x="2290" y="1264.9" width="181.8" height="20" rx="4" fill="#fed7aa"/>
+<text x="2479.766666666667" y="1279.9" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">+2.87 %</text>
+<text x="2280" y="1309.9" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="end">Penmanshiel</text>
+<rect x="2290" y="1294.9" width="24.7" height="20" rx="4" fill="#c2410c"/>
+<text x="2322.7" y="1309.9" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">+0.39 %</text>
+<text x="2280" y="1339.9" font-size="14.5" font-weight="400" fill="#475569" text-anchor="end">perfect foresight</text>
+<rect x="2290" y="1324.9" width="54.5" height="20" rx="4" fill="#fed7aa"/>
+<text x="2352.4666666666667" y="1339.9" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">+0.86 %</text>
+<text x="2130" y="1388.9" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Yaw set-points every 10 min using the blended forecast;</text>
+<text x="2130" y="1407.75" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">robust (still positive) when the wake model is deliberately</text>
+<text x="2130" y="1426.6" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">wrong.</text>
+<line x1="40" y1="1491.9" x2="86" y2="1491.9" stroke="#0f766e" stroke-width="3.5" marker-end="url(#ah_0f766e)"/>
+<text x="98" y="1497.9" font-size="16" font-weight="400" fill="#475569" text-anchor="start">data flow</text>
+<line x1="206.39999999999998" y1="1491.9" x2="252.39999999999998" y2="1491.9" stroke="#7c3aed" stroke-width="3.5" marker-end="url(#ah_7c3aed)"/>
+<text x="264.4" y="1497.9" font-size="16" font-weight="400" fill="#475569" text-anchor="start">forecasts</text>
+<line x1="372.79999999999995" y1="1491.9" x2="418.79999999999995" y2="1491.9" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="9 6" marker-end="url(#ah_1d4ed8)"/>
+<text x="430.79999999999995" y="1497.9" font-size="16" font-weight="400" fill="#475569" text-anchor="start">frozen Model 1 used as a component</text>
+<line x1="729.1999999999999" y1="1491.9" x2="775.1999999999999" y2="1491.9" stroke="#b45309" stroke-width="3.5" stroke-dasharray="3 6" marker-end="url(#ah_b45309)"/>
+<text x="787.1999999999999" y="1497.9" font-size="16" font-weight="400" fill="#475569" text-anchor="start">validation only</text>
+<text x="2560" y="1497.9" font-size="16" font-weight="400" fill="#475569" text-anchor="end" font-style="italic">Not yet: pitch / derating control — Model 1 has no pitch input.</text>
+</svg>

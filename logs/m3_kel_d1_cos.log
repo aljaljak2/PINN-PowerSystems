@@ -1,0 +1,49 @@
+[kelmarsh] yaw power model: cos
+[kelmarsh] wake engine: ka=0.093 kb=0.0246 eps0=0.313 amp=1.41 wd_bias=1.0
+blend weights (Chronos share) per step: {'ws': [0.7, 0.75, 0.8, 0.8, 0.8, 0.8], 'sin': [0.65, 0.75, 0.8, 0.8, 0.85, 0.85], 'cos': [0.7, 0.75, 0.7, 0.7, 0.65, 0.65], 'ti': [0.9, 0.95, 0.9, 0.9, 0.9, 0.9], 'tp': [0.4, 0.6, 0.75, 0.8, 0.85, 0.85]}
+/home/hasta/local/etf/LosPollosWind/lpw/m3.py:106: RuntimeWarning: Mean of empty slice
+  wd = (np.degrees(np.arctan2(np.nanmean(sn, 1), np.nanmean(cs, 1))) % 360).astype(np.float32)
+/home/hasta/local/etf/LosPollosWind/lpw/m3.py:107: RuntimeWarning: All-NaN slice encountered
+  ti_a = np.clip(np.nan_to_num(np.nanmedian(ti, 1), nan=0.08), 0.03, 0.35).astype(np.float32)
+/home/hasta/local/etf/LosPollosWind/lpw/m3.py:108: RuntimeWarning: Mean of empty slice
+  tp_a = np.nan_to_num(np.nanmean(tp, 1), nan=10.0).astype(np.float32)
+  oracle       val sigma_u [0. 0. 0. 0. 0. 0.] sigma_wd [0. 0. 0. 0. 0. 0.] | test inflow MAE u 0.000 m/s, wd 0.00 deg
+  persistence  val sigma_u [0.52 0.71 0.83 0.92 0.99 1.04] sigma_wd [ 5.6  7.9  9.6 11.1 12.4 13.6] | test inflow MAE u 0.666 m/s, wd 6.57 deg
+  m2           val sigma_u [0.51 0.69 0.79 0.86 0.92 0.96] sigma_wd [ 5.5  7.8  9.4 10.7 11.6 12.5] | test inflow MAE u 0.629 m/s, wd 6.35 deg
+  c2           val sigma_u [0.51 0.67 0.75 0.81 0.84 0.87] sigma_wd [ 5.7  7.9  9.4 10.6 11.4 12. ] | test inflow MAE u 0.595 m/s, wd 5.81 deg
+  blend        val sigma_u [0.5  0.66 0.75 0.8  0.84 0.87] sigma_wd [ 5.5  7.7  9.4 10.4 11.3 11.9] | test inflow MAE u 0.587 m/s, wd 5.75 deg
+  oracle: 196s  nominal +2.87% | smarteole_params +5.23% | deflection_x0.5 +1.11% | wake_depth_x0.7 +1.80% | no_wakes -0.74%
+  persistence: 195s  nominal +2.04% | smarteole_params +3.40% | deflection_x0.5 +0.73% | wake_depth_x0.7 +1.25% | no_wakes -0.66%
+  m2: 195s  nominal +2.04% | smarteole_params +3.47% | deflection_x0.5 +0.73% | wake_depth_x0.7 +1.25% | no_wakes -0.67%
+  c2: 195s  nominal +2.03% | smarteole_params +3.41% | deflection_x0.5 +0.71% | wake_depth_x0.7 +1.23% | no_wakes -0.68%
+  blend: 195s  nominal +2.07% | smarteole_params +3.51% | deflection_x0.5 +0.74% | wake_depth_x0.7 +1.26% | no_wakes -0.68%
+
+=== kelmarsh Model 3 test (2022+, 200 random 24 h windows), decision every 10 min ===
+engine       deflection_x0.5  no_wakes  nominal  smarteole_params  wake_depth_x0.7
+source                                                                            
+blend                  0.738    -0.681    2.071             3.507            1.264
+c2                     0.713    -0.684    2.030             3.409            1.234
+m2                     0.732    -0.666    2.040             3.473            1.246
+oracle                 1.108    -0.740    2.867             5.232            1.802
+persistence            0.732    -0.659    2.037             3.400            1.246
+     source     n  gain_pct  gain_kW  share_steps_losing  mean_abs_yaw  travel_deg_per_h_farm
+     oracle 25722     2.867  117.090               0.014         4.239                 59.515
+persistence 25722     2.037   83.201               0.135         4.067                 49.862
+         m2 25722     2.040   83.313               0.136         4.097                 50.580
+         c2 25722     2.030   82.903               0.141         4.237                 42.523
+      blend 25722     2.071   84.603               0.134         4.206                 45.028
+
+mean gain kW by realised wd sector (nominal):
+         oracle  persistence          m2          c2       blend
+0     80.599998    60.900002   61.599998   61.799999   62.099998
+30    66.400002    48.099998   48.400002   46.900002   48.000000
+60   128.500000    83.400002   82.300003   80.400002   83.099998
+90   108.400002    70.599998   70.500000   65.300003   74.300003
+120  135.000000   109.300003  108.500000  105.599998  109.099998
+150   83.699997    57.299999   56.599998   52.000000   56.500000
+180  109.400002    89.599998   92.300003   90.800003   91.800003
+210   97.500000    74.800003   74.699997   74.099998   75.800003
+240  182.899994   118.500000  117.800003  120.099998  121.800003
+270  112.900002    66.699997   66.599998   64.000000   65.900002
+300  128.600006    98.300003   98.199997  102.500000  101.400002
+330   84.099998    59.599998   58.700001   60.099998   59.599998

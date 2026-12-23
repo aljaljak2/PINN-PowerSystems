@@ -1,0 +1,32 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/92 [00:00<?, ?it/s]Loading weights: 100%|██████████| 92/92 [00:00<00:00, 1272.61it/s]
+[penmanshiel/test] 200 windows, 28,800 decision times; M2 rows 189,734 (2s)
+   chronos 0/28800 4s
+   chronos 4000/28800 287s
+   chronos 8000/28800 571s
+   chronos 12000/28800 855s
+   chronos 16000/28800 1139s
+   chronos 20000/28800 1423s
+   chronos 24000/28800 1708s
+   chronos 28000/28800 1992s
+[penmanshiel/test] saved /home/hasta/local/etf/LosPollosWind/kaggle/working/cache/m3_penmanshiel_test.npz (2054s)
+[penmanshiel/val] 80 windows, 11,520 decision times; M2 rows 73,022 (1s)
+   chronos 0/11520 1s
+   chronos 4000/11520 286s
+   chronos 8000/11520 571s
+[penmanshiel/val] saved /home/hasta/local/etf/LosPollosWind/kaggle/working/cache/m3_penmanshiel_val.npz (824s)
+[kelmarsh/test] 200 windows, 28,800 decision times; M2 rows 84,657 (1s)
+   chronos 0/28800 1s
+   chronos 4000/28800 159s
+   chronos 8000/28800 396s
+   chronos 12000/28800 697s
+   chronos 16000/28800 998s
+   chronos 20000/28800 1300s
+   chronos 24000/28800 1601s
+   chronos 28000/28800 1902s
+[kelmarsh/test] saved /home/hasta/local/etf/LosPollosWind/kaggle/working/cache/m3_kelmarsh_test.npz (1964s)
+[kelmarsh/val] 80 windows, 11,520 decision times; M2 rows 32,020 (1s)
+   chronos 0/11520 1s
+   chronos 4000/11520 302s
+   chronos 8000/11520 604s
+[kelmarsh/val] saved /home/hasta/local/etf/LosPollosWind/kaggle/working/cache/m3_kelmarsh_val.npz (854s)

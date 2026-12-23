@@ -1,0 +1,83 @@
+{"model": "amazon/chronos-2", "L": 512, "covs": "cal+nwp+era5", "farms": "penmanshiel,kelmarsh", "steps": 3000, "groups": 1, "accum": 4, "lr": 1e-05, "wd": 0.01, "warmup": 100, "eval_every": 500, "val_cut": 600, "train_end_year": 2020, "min_ctx_valid": 0.6, "min_fut_valid": 0.6, "tag": "base_nwp_lr1e5", "seed": 0, "max_hours": 3.2, "lossw": "var+pow+hor", "w_vars": "3,0.75,0.75,0.5,0.5", "init": null, "pow_w": 0.0}
+[penmanshiel] train cutoffs: 205,488 | val rows: 7,662 (600 cutoffs)
+[kelmarsh] train cutoffs: 154,679 | val rows: 3,559 (600 cutoffs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 38/170 [00:00<00:00, 367.49it/s]Loading weights:  44%|████▍     | 75/170 [00:00<00:00, 292.98it/s]Loading weights:  62%|██████▏   | 106/170 [00:00<00:00, 292.60it/s]Loading weights:  80%|████████  | 136/170 [00:00<00:00, 295.07it/s]Loading weights:  98%|█████████▊| 166/170 [00:00<00:00, 278.60it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 295.79it/s]
+step 0 | val Pow_UT 288.6 ws_RMSE 1.351
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.23it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.23it/s]
+/home/hasta/local/etf/LosPollosWind/lpw/finetune.py:190: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  run_loss += float(loss) * a.accum; n_loss += 1
+step 50 | loss 3.0788 | lr 5.10e-06 | 6.6 min
+step 100 | loss 2.7501 | lr 9.97e-06 | 8.9 min
+step 150 | loss 3.0679 | lr 9.94e-06 | 11.2 min
+step 200 | loss 2.8740 | lr 9.89e-06 | 13.4 min
+step 250 | loss 2.9952 | lr 9.83e-06 | 15.7 min
+step 300 | loss 2.8366 | lr 9.76e-06 | 17.9 min
+step 350 | loss 2.8612 | lr 9.67e-06 | 20.1 min
+step 400 | loss 2.9099 | lr 9.57e-06 | 22.3 min
+step 450 | loss 2.8425 | lr 9.46e-06 | 24.5 min
+step 500 | loss 2.7375 | lr 9.33e-06 | 26.9 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.58it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.58it/s]
+step 500 | val Pow_UT 263.8 ws_RMSE 1.222 *best*
+step 550 | loss 2.9528 | lr 9.19e-06 | 33.6 min
+step 600 | loss 2.8881 | lr 9.05e-06 | 35.8 min
+step 650 | loss 2.9351 | lr 8.89e-06 | 38.1 min
+step 700 | loss 2.9434 | lr 8.72e-06 | 40.4 min
+step 750 | loss 2.7526 | lr 8.54e-06 | 42.6 min
+step 800 | loss 2.8460 | lr 8.35e-06 | 45.0 min
+step 850 | loss 2.8788 | lr 8.15e-06 | 47.3 min
+step 900 | loss 2.8934 | lr 7.94e-06 | 49.6 min
+step 950 | loss 2.7326 | lr 7.72e-06 | 51.8 min
+step 1000 | loss 2.7198 | lr 7.50e-06 | 54.0 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.59it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.59it/s]
+step 1000 | val Pow_UT 262.6 ws_RMSE 1.214 *best*
+step 1050 | loss 2.7216 | lr 7.27e-06 | 60.7 min
+step 1100 | loss 2.8687 | lr 7.03e-06 | 63.0 min
+step 1150 | loss 2.7359 | lr 6.79e-06 | 65.2 min
+step 1200 | loss 2.7750 | lr 6.55e-06 | 67.5 min
+step 1250 | loss 2.7479 | lr 6.29e-06 | 69.7 min
+step 1300 | loss 2.7236 | lr 6.04e-06 | 71.9 min
+step 1350 | loss 2.6810 | lr 5.78e-06 | 74.2 min
+step 1400 | loss 2.8112 | lr 5.52e-06 | 76.5 min
+step 1450 | loss 2.7633 | lr 5.26e-06 | 78.7 min
+step 1500 | loss 2.7011 | lr 5.00e-06 | 80.9 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]
+step 1500 | val Pow_UT 258.1 ws_RMSE 1.195 *best*
+step 1550 | loss 2.7331 | lr 4.74e-06 | 87.5 min
+step 1600 | loss 2.8880 | lr 4.48e-06 | 89.7 min
+step 1650 | loss 2.6629 | lr 4.22e-06 | 92.0 min
+step 1700 | loss 2.5915 | lr 3.96e-06 | 94.2 min
+step 1750 | loss 2.7547 | lr 3.71e-06 | 96.6 min
+step 1800 | loss 2.7933 | lr 3.45e-06 | 98.9 min
+step 1850 | loss 2.8809 | lr 3.21e-06 | 101.3 min
+step 1900 | loss 2.6545 | lr 2.97e-06 | 103.6 min
+step 1950 | loss 2.7048 | lr 2.73e-06 | 105.8 min
+step 2000 | loss 2.7399 | lr 2.50e-06 | 108.1 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.58it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.58it/s]
+step 2000 | val Pow_UT 256.3 ws_RMSE 1.190 *best*
+step 2050 | loss 2.6989 | lr 2.28e-06 | 114.9 min
+step 2100 | loss 2.6488 | lr 2.06e-06 | 117.2 min
+step 2150 | loss 2.5658 | lr 1.85e-06 | 119.4 min
+step 2200 | loss 2.6403 | lr 1.65e-06 | 121.7 min
+step 2250 | loss 2.6847 | lr 1.46e-06 | 124.0 min
+step 2300 | loss 2.7532 | lr 1.28e-06 | 126.3 min
+step 2350 | loss 2.6919 | lr 1.11e-06 | 128.7 min
+step 2400 | loss 2.6518 | lr 9.55e-07 | 130.9 min
+step 2450 | loss 2.7989 | lr 8.07e-07 | 133.2 min
+step 2500 | loss 2.6371 | lr 6.70e-07 | 135.6 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]
+step 2500 | val Pow_UT 254.3 ws_RMSE 1.181 *best*
+step 2550 | loss 2.6757 | lr 5.45e-07 | 142.4 min
+step 2600 | loss 2.7036 | lr 4.32e-07 | 144.7 min
+step 2650 | loss 2.7527 | lr 3.32e-07 | 147.1 min
+step 2700 | loss 2.5891 | lr 2.45e-07 | 149.3 min
+step 2750 | loss 2.7570 | lr 1.70e-07 | 151.5 min
+step 2800 | loss 2.6846 | lr 1.09e-07 | 153.8 min
+step 2850 | loss 2.6490 | lr 6.16e-08 | 156.0 min
+step 2900 | loss 2.7943 | lr 2.74e-08 | 158.4 min
+step 2950 | loss 2.7527 | lr 6.85e-09 | 160.7 min
+step 3000 | loss 2.6597 | lr 0.00e+00 | 163.0 min
+step 3000 | val Pow_UT 254.5 ws_RMSE 1.183
+done; best val Pow_UT 254.27729288736978
