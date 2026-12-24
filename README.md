@@ -87,10 +87,9 @@ All numbers are on the held-out test period (`≥ 2022`) under strict temporal s
 ## Architecture
 
 <div align="center">
-
-![Architecture of the project](poster/figs/arch.png)
-
+  <img src="poster/figs/arch.png" alt="Architecture of the project" />
 </div>
+
 
 **Model 1** combines an IEC air-density-normalized aerodynamic prior with a yaw term, a residual ResNet trunk and a physics-conditioned variance head (σ ∈ [3, 150] kW). A SmoothL1 autograd penalty enforces that power does not decrease with wind speed below the rated region.
 
