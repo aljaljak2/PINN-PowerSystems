@@ -86,26 +86,11 @@ All numbers are on the held-out test period (`≥ 2022`) under strict temporal s
 
 ## Architecture
 
-```text
- SCADA 36×10-min sequence + tabular lags + ERA5 (≤ t) [+ archived NWP]
-                              │
-                              ▼
-              ┌───────────────────────────────┐
-              │  MODEL 2  ForecasterV5TCN     │──► ws ± σ, wd ± σ, TI, T   (10 min … 6 h)
-              └──────────────┬────────────────┘
-                             │  Gauss–Hermite quadrature over forecast uncertainty
-                             ▼
-              ┌───────────────────────────────┐   optimizes γ* ∈ [−20°, +20°]ᴺ
-              │  MODEL 3  wake layer + policy │◄──────────────────────────────┐
-              │  Super-Gaussian · TI_wake     │                               │
-              └──────────────┬────────────────┘                               │ backprop /
-                             │  u_eff,j(γ), TI_eff,j(γ), γ_j                  │ policy net
-                             ▼                                                │
-              ┌───────────────────────────────┐                               │
-              │  MODEL 1  Model1PINNv3        │──► μ_P,j(γ), σ_P,j(γ) ────────┘
-              │  aerodynamic prior + residual │
-              └───────────────────────────────┘
-```
+<div align="center">
+
+![Architecture of the project](poster/figs/arch.png)
+
+</div>
 
 **Model 1** combines an IEC air-density-normalized aerodynamic prior with a yaw term, a residual ResNet trunk and a physics-conditioned variance head (σ ∈ [3, 150] kW). A SmoothL1 autograd penalty enforces that power does not decrease with wind speed below the rated region.
 
