@@ -87,7 +87,9 @@ All numbers are on the held-out test period (`≥ 2022`) under strict temporal s
 ## Architecture
 
 <div align="center">
-  <img src="poster/figs/arch.png" alt="Architecture of the project" />
+
+![Architecture of the project](poster/arch.png)
+
 </div>
 
 
