@@ -178,7 +178,7 @@ The project is one notebook, executed on Kaggle GPUs, edited in VS Code and kept
 ### 2. Clone and bootstrap
 
 ```bash
-git clone git@github.com:lilhast1/LosPollosWind.git
+git clone git@github.com:aljaljak2/PINN-PowerSystems.git
 cd LosPollosWind
 ./setup.sh
 ```
@@ -347,7 +347,9 @@ This is how results appear inline in VS Code even though Kaggle exposes no offic
 
 ## License
 
-No license has been set for this repository yet. Add a `LICENSE` file before any public release, and check the data licenses listed under [Data](#data).
+The source code in this repository is released under the [MIT License](LICENSE).
+
+The datasets used by the project are **not** covered by this license and remain under their original terms (for example, SMARTEOLE is distributed under CC-BY-4.0). Check each dataset's license and attribution requirements before redistributing data or derived files.
 
 ## Acknowledgements
 
